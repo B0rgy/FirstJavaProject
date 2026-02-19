@@ -4,6 +4,8 @@
  */
 package firstjavaproject;
 
+import java.util.Scanner;
+
 /**
  *
  * @author Adam
@@ -14,14 +16,34 @@ public class FirstJavaProject {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
+       
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter your ID: ");
+        while (!scanner.hasNextInt()) {
+            System.out.println("Enter correct data type");
+            scanner.next();
+            System.out.print("Enter your ID: ");
+        }
+        int ID = scanner.nextInt();   
+        scanner.nextLine();
         
-        int ID = 123456789;
-        int age = 18;
-        String name = "adam";
-        String gender = "male";
+        System.out.print("Enter your name: ");
+        String name = scanner.nextLine();
         
-        System.out.print("This is Java introduction class.\nMy name is Adam.\n");
-        System.out.printf("This is an Invoice\n|ID: %d   |Age: %d   |Name: %S   |Gender: %S\n", ID, age, name, gender);
+        System.out.print("Enter your Age: ");
+        while (!scanner.hasNextInt()) {
+            System.out.println("Enter correct data type");
+            scanner.next();
+            System.out.print("Enter your ID: ");
+        }
+        int age = scanner.nextInt();
+        scanner.nextLine();
+        
+        System.out.print("Enter your gender: ");
+        String gender = scanner.nextLine();
+        
+   
+        System.out.printf("This is an Invoice.\n|ID: %d   |Age: %d   |Name: %S   |Gender: %S\n", ID, age, name, gender);
     }
     
 }
